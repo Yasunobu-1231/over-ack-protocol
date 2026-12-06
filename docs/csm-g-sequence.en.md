@@ -1,14 +1,14 @@
 # CSM-G sequence diagram
 
-CSM-G is a front-door layer on top of HAPE-CSM (the cross-session messaging layer). It gathers every way in from outside the home through Grok Bot. Grok Bot is a front door, not an executor. It does not edit room files directly; it only drafts messages in the OVER/ACK format for a human to review and paste. A human makes the final call.
+CSM-G is a front-door layer on top of a cross-session messaging layer. It gathers every way in from outside the home through Grok Bot. Grok Bot is a front door, not an executor. It does not edit room files directly; it only drafts messages in the OVER/ACK format for a human to review and paste. A human makes the final call.
 
 ## Roles
 
 - **Human**: the person who makes final decisions, approves drafts, and writes `HOLD` / `GO` / `OUT` when needed.
 - **Grok Bot / Front Door**: takes consultations from a phone and returns summaries and paste-ready drafts.
 - **Staff Bot / Coordinator**: consolidates the request and acts as the liaison with the Commander. It drafts the OVER/ACK message.
-- **Hermes Desktop / Commander**: sets direction, issues instructions, and receives ACKs.
-- **Antigravity / Worker**: an AI from another vendor that implements or verifies.
+- **Commander**: sets direction, issues instructions, and receives ACKs.
+- **Worker**: an AI from another vendor that implements or verifies.
 - **OVER/ACK Room**: a single Markdown file where turns are appended.
 
 ## Diagram
@@ -19,9 +19,9 @@ sequenceDiagram
     actor H as Human
     participant F as "Grok Bot / Front Door"
     participant S as "Staff Bot / Coordinator"
-    participant CMD as "Hermes Desktop / Commander"
+    participant CMD as "Commander"
     participant ROOM as "OVER/ACK Room"
-    participant WK as "Antigravity / Worker"
+    participant WK as "Worker"
 
     H->>F: Consult from a phone
     F->>S: Pass the request on

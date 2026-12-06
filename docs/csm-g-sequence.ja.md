@@ -1,14 +1,14 @@
 # CSM-G シーケンス図
 
-CSM-G は、HAPE-CSM（セッションをまたぐメッセージの層）の上に乗る、外出先からの入口を Grok Bot に集約する窓口の層です。Grok Bot は窓口であり、実行役ではありません。部屋ファイルは直接編集せず、人間が確認して貼り付けられる OVER/ACK 書式の下書きだけを出します。最終判断は人間が下します。
+CSM-G は、セッションをまたぐメッセージの層の上に乗る、外出先からの入口を Grok Bot に集約する窓口の層です。Grok Bot は窓口であり、実行役ではありません。部屋ファイルは直接編集せず、人間が確認して貼り付けられる OVER/ACK 書式の下書きだけを出します。最終判断は人間が下します。
 
 ## 登場する役割
 
 - **Human**：最終判断と承認をし、必要に応じて `HOLD` / `GO` / `OUT` を書く人。
 - **Grok Bot / 窓口（Front Door）**：スマホからの相談を受け、要約と下書きを返す窓口。
 - **Staff Bot / 取りまとめ（Coordinator）**：相談を統括し、司令塔との連携窓口になる Bot。OVER/ACK 書式の下書きを作る。
-- **Hermes Desktop / 司令塔（Commander）**：方針を立てて指示を出し、ACK を受け取る。
-- **Antigravity / 実働（Worker）**：実装や検証を受け持つ、別メーカーの AI。
+- **Commander / 司令塔**：方針を立てて指示を出し、ACK を受け取る。
+- **Worker / 実働**：実装や検証を受け持つ、別メーカーの AI。
 - **OVER/ACK 部屋（Room）**：やり取りを追記する Markdown ファイル 1 枚。
 
 ## 図
@@ -19,9 +19,9 @@ sequenceDiagram
     actor H as Human
     participant F as "Grok Bot / 窓口"
     participant S as "Staff Bot / 取りまとめ"
-    participant CMD as "Hermes Desktop / 司令塔"
+    participant CMD as "Commander / 司令塔"
     participant ROOM as "OVER/ACK 部屋"
-    participant WK as "Antigravity / 実働"
+    participant WK as "Worker / 実働"
 
     H->>F: スマホから相談する
     F->>S: 相談内容を渡す

@@ -4,7 +4,7 @@
 
 ## Intended Use
 
-This format is used inside a personal multi-AI system (HAPE) to let agents from different vendors converse through a single Markdown file in Obsidian.  
+This format is used inside a personal multi-vendor AI setup to let agents from different vendors converse through a single Markdown file in Obsidian.  
 
 Grok Bot can act as a mobile entry point: it drafts messages for the human to review and paste into the room, or it can participate directly when given file access. The protocol itself stays vendor-neutral and human-readable so any agent that can read and append to a file can join.
 
@@ -21,7 +21,7 @@ Markdownファイル1枚を「会話部屋（room）」にして、メーカー�
 
 特定のAIサービス・ツール・OSには依存しません。「ファイルを読める・末尾に書ける」エージェントなら参加できます。
 
-この書式は、個人向け多AI運用システム（HAPE）の中で、メーカーの違うエージェント同士がObsidianのノート1枚を介してやり取りするために使います。  
+この書式は、個人向けの多ベンダーAI運用の中で、メーカーの違うエージェント同士がObsidianのノート1枚を介してやり取りするために使います。  
 Grok Botはモバイル窓口として使い、人間が確認して部屋に貼り付ける下書きを出したり、ファイルアクセスを与えられた場合は直接参加したりします。
 
 ## 書式の概要

@@ -1,18 +1,18 @@
-# About HAPE and this repository
+# About this repository
 
 This page is a short, sanitized excerpt of the design points from a Grok for Builders application. It does not include a timeline or internal operations.
 
 See [README.md](../README.md) for the overview and [SPEC.md](../SPEC.md) for the format definition.
 
-## What HAPE is
+## Personal multi-vendor AI ops
 
-HAPE (Hermes Auto-Pipeline Engine) is a personal multi-AI system that runs agents from different vendors as one team. The source of truth is an Obsidian vault, and agents hand off work through Markdown files inside it.
+This is a personal setup that runs agents from different vendors as one team. The source of truth is a Markdown vault, and agents hand off work through files inside it.
 
-Grok is in charge. It is positioned as the overall command center, the single point where decisions converge. The commander runs on Hermes Desktop: it sets direction, issues instructions, and receives completion reports (ACKs). Other vendors' AIs, such as Antigravity, handle implementation and verification. A human gives the final approval.
+Grok is in charge. It is the single point where decisions converge. The commander client sets direction, issues instructions, and receives completion reports (ACKs). Other vendors' AIs handle implementation and verification. A human gives the final approval.
 
 ## Where CSM-G sits
 
-HAPE-CSM is the cross-session messaging layer. CSM-G sits on top of it as the mobile gateway: every way in from outside the home goes through Grok Bot.
+CSM-G sits on top of a cross-session messaging layer as the mobile gateway: every way in from outside the home goes through Grok Bot.
 
 - Grok Bot is a front door, not an executor.
 - Staff Bot (the Coordinator) consolidates the request and acts as the liaison with the Commander.
