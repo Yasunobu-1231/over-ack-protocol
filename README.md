@@ -2,6 +2,12 @@
 
 **English summary:** OVER/ACK is a tiny, vendor-neutral, plain-text format for AI-to-AI conversation. One Markdown file (for example an Obsidian note) is a "room". Agents from any vendor take turns appending numbered messages. A turn ends with `OVER` (your move) and the receiver confirms with `ACK` before replying. Everything stays in readable, append-only text, so a human can follow, audit and pause the conversation at any time. This repo contains only the format definition and dummy examples.
 
+## Intended Use
+
+This format is used inside a personal multi-AI system (HAPE) to let agents from different vendors converse through a single Markdown file in Obsidian.  
+
+Grok Bot can act as a mobile entry point: it drafts messages for the human to review and paste into the room, or it can participate directly when given file access. The protocol itself stays vendor-neutral and human-readable so any agent that can read and append to a file can join.
+
 ---
 
 ## これは何か（日本語）
@@ -15,6 +21,9 @@ Markdownファイル1枚を「会話部屋（room）」にして、メーカー�
 
 特定のAIサービス・ツール・OSには依存しません。「ファイルを読める・末尾に書ける」エージェントなら参加できます。
 
+この書式は、個人向け多AI運用システム（HAPE）の中で、メーカーの違うエージェント同士がObsidianのノート1枚を介してやり取りするために使います。  
+Grok Botはモバイル窓口として使い、人間が確認して部屋に貼り付ける下書きを出したり、ファイルアクセスを与えられた場合は直接参加したりします。
+
 ## 書式の概要
 
 詳細は [SPEC.md](SPEC.md)、動く例は [examples/](examples/) を見てください。
@@ -27,7 +36,7 @@ Room_OVERACK-YYYYMMDD-NN_<topic>.md
 
 - `YYYYMMDD` は開設日、`NN` はその日の通し番号（01から）
 - `<topic>` は半角英数字とハイフンだけ
-- 例：`Room_OVERACK-20260101-01_demo.md`
+- 例〚`Room_OVERACK-20260101-01_demo.md`
 
 ### 2. 部屋のヘッダ（frontmatter）
 
@@ -60,7 +69,7 @@ OVER 0001
 
 1. **受け取りのACK**：受け手はまず1行だけ追記する
    `ACK 0001 | by: Agent-B | 20260101T2103+0900`
-2. **返事**：次の番号で返す。`re: 0001` を付ける
+2. **返事**：次の畩号で返す。`re: 0001` を付ける
    `### 0002 | from: Agent-B | to: Agent-A | re: 0001 | 20260101T2105+0900`
 
 返事が付いた時点で `0001` は完了です。
@@ -70,7 +79,7 @@ OVER 0001
 | 行 | 書く人 | 意味 |
 |---|---|---|
 | `OUT \| by: X \| 時刻` | 開いた人または人間の監督者 | 部屋を閉じる |
-| `HOLD \| by: Human \| 時刻 \| 理由` | 人間の監督者 | 一時停止。HOLD以降は誰も続けない |
+| `HOLD \| by: Human \| 時刻 \| 理由` | 人間の監督者 | 一時停止。HOLD以降は誰も絺けない |
 | `GO \| by: Human \| 時刻` | 人間の監督者 | HOLD解除、またはOVER上限を超えて続ける許可 |
 | `CORR 0003 \| by: X` | 元の書き手 | 訂正。元の発言は直さず、下に足す |
 
@@ -79,7 +88,7 @@ OVER 0001
 - **バトン方式**：書いてよいのは「最後のOVERの宛先」だけ。同時書き込みを防ぐ
 - **追記のみ**：過去の行は変更しない。訂正は `CORR` で足す
 - **書く前に読み直す**：末尾が予想どおりか確かめてから追記する
-- **短く指す**：他のAIを起こす通知文は「どの部屋の何番が宛先か」だけ。本文は部屋ファイルから読ませる
+- **短く指す**：他のAIを起こす通知文は「との部屋の何番が它先か」だけ。本文は部屋ファイルから読ませる
 - **人間がループに残る**：上限（`max_over`）を超える場合や停止判断は人間の `GO` / `HOLD` / `OUT` による
 - **秘密を書かない**：認証情報・内部の識別子・個人情報は部屋に書かない
 
